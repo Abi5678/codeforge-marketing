@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #FFFFFF; color: #1F2937; -webkit-font-smoothing: antialiased; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cf-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .cf-mobile-menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; padding: 16px 24px; flex-direction: column; gap: 16px; z-index: 99; }
+    .cf-mobile-menu.open { display: flex; }
+    @media (max-width: 900px) {
+      .cf-grid-3 { grid-template-columns: 1fr !important; }
+      .cf-grid-2 { grid-template-columns: 1fr !important; }
+      .cf-steps { flex-direction: column !important; }
+      .cf-step-divider { width: 100% !important; height: 1px !important; margin: 8px 0 !important; }
+      .cf-hero-h1 { font-size: 40px !important; }
+      .cf-cta-h2 { font-size: 36px !important; }
+      .cf-nav-links { display: none !important; }
+      .cf-hamburger { display: flex !important; align-items: center; justify-content: center; }
+      .cf-kanban { grid-template-columns: repeat(3, 1fr) !important; }
+    }
+    @media (max-width: 640px) {
+      .cf-kanban { grid-template-columns: 1fr !important; }
+      .cf-hero-h1 { font-size: 32px !important; text-align: center !important; }
+      .cf-hero-sub { text-align: center !important; }
+      .cf-hero-cta { justify-content: center !important; }
+      .cf-social-proof { justify-content: center !important; flex-direction: column !important; align-items: center !important; gap: 8px !important; }
+      .cf-section-h2 { font-size: 32px !important; }
+      .cf-price { font-size: 26px !important; }
+    }
+  </style>
+</helmet>
+
+<!-- NAV -->
+<nav style="position: sticky; top: 0; z-index: 100; background: #FFFFFF; border-bottom: 1px solid #E5E7EB;" id="main-nav">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 22px; color: #6C63FF; letter-spacing: -0.02em;">CodeForge</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; background: #EEF2FF; color: #6C63FF; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.05em;">HACKATHON DEMO</span>
+    </div>
+    <div class="cf-nav-links" style="display: flex; align-items: center; gap: 32px;">
+      <a href="#how-it-works" style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; text-decoration: none;" style-hover="color: #1F2937;">How it works</a>
+      <a href="#agents" style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; text-decoration: none;" style-hover="color: #1F2937;">Agents</a>
+      <a href="#pricing" style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; text-decoration: none;" style-hover="color: #1F2937;">Pricing</a>
+      <a href="mailto:abishek.bm@gmail.com" style="font-family: 'DM Sans', sans-serif; font-size: 14px; background: #6C63FF; color: #FFFFFF; padding: 8px 20px; border-radius: 999px; text-decoration: none; white-space: nowrap;" style-hover="background: #5B54E0;">Book Discovery Call</a>
+    </div>
+    <button class="cf-hamburger" id="hamburger-btn" aria-label="Toggle menu" style="display: none;">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect y="4" width="22" height="2" rx="1" fill="#1F2937"></rect>
+        <rect y="10" width="22" height="2" rx="1" fill="#1F2937"></rect>
+        <rect y="16" width="22" height="2" rx="1" fill="#1F2937"></rect>
+      </svg>
+    </button>
+  </div>
+  <div class="cf-mobile-menu" id="mobile-menu">
+    <a href="#how-it-works" style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #1F2937; text-decoration: none;">How it works</a>
+    <a href="#agents" style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #1F2937; text-decoration: none;">Agents</a>
+    <a href="#pricing" style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #1F2937; text-decoration: none;">Pricing</a>
+    <a href="mailto:abishek.bm@gmail.com" style="font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; background: #6C63FF; color: #FFFFFF; padding: 10px 20px; border-radius: 999px; text-decoration: none; text-align: center;">Book Discovery Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background: #FFFFFF; padding: 120px 24px 80px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6C63FF; letter-spacing: 0.15em; margin-bottom: 24px;">🏆 HERMES × NVIDIA × STRIPE HACKATHON</p>
+    <h1 class="cf-hero-h1" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.03em; color: #1F2937; margin-bottom: 24px;">Your software shipped<br>by <span style="color: #6C63FF;">three AI agents</span>,<br>not a team of ten.</h1>
+    <p class="cf-hero-sub" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 400; color: #6B7280; line-height: 1.6; max-width: 560px;">CodeForge autonomously prospects leads, negotiates deals, collects payment via Stripe, then deploys Oracle → Vulcan → Aegis to design, build, and QA your application end-to-end.</p>
+    <div class="cf-hero-cta" style="display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap;">
+      <a href="mailto:abishek.bm@gmail.com" style="font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; background: #6C63FF; color: #FFFFFF; padding: 14px 32px; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center;" style-hover="background: #5B54E0;">Book a Discovery Call</a>
+      <a href="#how-it-works" style="font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; background: #FFFFFF; color: #6C63FF; padding: 14px 32px; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; border: 1.5px solid #6C63FF;" style-hover="background: #EEF2FF;">Watch the Demo</a>
+    </div>
+    <div class="cf-social-proof" style="display: flex; gap: 32px; margin-top: 48px; flex-wrap: wrap;">
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280;">⚡ Powered by NVIDIA Nemotron 3 Ultra 550B</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280;">💳 Stripe autonomous invoicing</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280;">🔍 Firecrawl lead discovery</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280;">✉️ Gmail cold outreach</span>
+    </div>
+
+    <!-- HERO VISUAL — Kanban Dashboard Mock -->
+    <div style="margin-top: 64px; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,0.10); border: 1px solid #E5E7EB; overflow: hidden; background: #FFFFFF;">
+      <!-- Top bar -->
+      <div style="padding: 16px 24px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px; color: #1F2937;">CodeForge CRM</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 999px;">🟢 LIVE</span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #EF4444;"></span>
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #F59E0B;"></span>
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #22C55E;"></span>
+        </div>
+      </div>
+      <!-- Kanban columns -->
+      <div class="cf-kanban" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding: 20px; min-height: 220px;">
+        <!-- Prospected -->
+        <div style="padding: 0 8px;">
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.08em; margin-bottom: 12px;">Prospected</p>
+          <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px; margin-bottom: 8px;">
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #1F2937;">NovaTech AI</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6B7280; margin-top: 2px;">Score: 87</p>
+          </div>
+          <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px;">
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #1F2937;">CloudBase</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6B7280; margin-top: 2px;">Score: 72</p>
+          </div>
+        </div>
+        <!-- Contacted -->
+        <div style="padding: 0 8px; border-left: 1px solid #E5E7EB;">
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.08em; margin-bottom: 12px;">Contacted</p>
+          <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px;">
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #1F2937;">FinServ Inc</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6B7280; margin-top: 2px;">Emailed 2h ago</p>
+          </div>
+        </div>
+        <!-- Replied -->
+        <div style="padding: 0 8px; border-left: 1px solid #E5E7EB;">
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.08em; margin-bottom: 12px;">Replied</p>
+          <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px;">
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #1F2937;">MedStack</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6B7280; margin-top: 2px;">Interested in MVP</p>
+          </div>
+        </div>
+        <!-- Won -->
+        <div style="padding: 0 8px; border-left: 1px solid #E5E7EB;">
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.08em; margin-bottom: 12px;">Won</p>
+          <div style="background: #DCFCE7; border: 1px solid #BBF7D0; border-radius: 8px; padding: 10px;">
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #166534;">HealthTrack</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #166534; margin-top: 2px;">$45K — MVP</p>
+          </div>
+        </div>
+        <!-- Built -->
+        <div style="padding: 0 8px; border-left: 1px solid #E5E7EB;">
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.08em; margin-bottom: 12px;">Built</p>
+          <div style="background: #DCFCE7; border: 1px solid #BBF7D0; border-radius: 8px; padding: 10px;">
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #166534;">FinFlow</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #166534; margin-top: 2px;">$35K — Shipped ✓</p>
+          </div>
+        </div>
+      </div>
+      <!-- Agent status strip -->
+      <div style="padding: 12px 24px; border-top: 1px solid #E5E7EB; display: flex; gap: 16px; flex-wrap: wrap;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B5CF6; display: flex; align-items: center; gap: 4px;">◉ Oracle active</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B; display: flex; align-items: center; gap: 4px;">◉ Vulcan active</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #22C55E; display: flex; align-items: center; gap: 4px;">◉ Aegis QA pass</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" style="background: #F9FAFB; padding: 80px 24px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6C63FF; letter-spacing: 0.15em; margin-bottom: 12px;">HOW IT WORKS</p>
+    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 40px; color: #1F2937; letter-spacing: -0.02em; margin-bottom: 56px;" class="cf-section-h2">Five steps from lead to live.</h2>
+
+    <div class="cf-steps" style="display: flex; gap: 0; position: relative;">
+      <!-- Step 1 -->
+      <div style="flex: 1; text-align: center; position: relative; padding: 0 12px;">
+        <div style="width: 32px; height: 32px; border-radius: 50%; background: #6C63FF; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">1</div>
+        <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #1F2937; margin-bottom: 8px;">Discover</p>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280; line-height: 1.5;">Firecrawl scrapes startup directories. Nemotron scores each lead 0–100.</p>
+      </div>
+      <!-- Connector -->
+      <div class="cf-step-divider" style="width: 1px; background: #E5E7EB; align-self: stretch; margin-top: 16px; margin-bottom: 40px;"></div>
+      <!-- Step 2 -->
+      <div style="flex: 1; text-align: center; position: relative; padding: 0 12px;">
+        <div style="width: 32px; height: 32px; border-radius: 50%; background: #6C63FF; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">2</div>
+        <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #1F2937; margin-bottom: 8px;">Outreach</p>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280; line-height: 1.5;">Personalized cold email sent automatically. Inbox monitored for replies.</p>
+      </div>
+      <div class="cf-step-divider" style="width: 1px; background: #E5E7EB; align-self: stretch; margin-top: 16px; margin-bottom: 40px;"></div>
+      <!-- Step 3 -->
+      <div style="flex: 1; text-align: center; position: relative; padding: 0 12px;">
+        <div style="width: 32px; height: 32px; border-radius: 50%; background: #6C63FF; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">3</div>
+        <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #1F2937; margin-bottom: 8px;">Negotiate</p>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280; line-height: 1.5;">AI negotiates scope, tier, and price. Stripe invoice sent for 30% advance.</p>
+      </div>
+      <div class="cf-step-divider" style="width: 1px; background: #E5E7EB; align-self: stretch; margin-top: 16px; margin-bottom: 40px;"></div>
+      <!-- Step 4 -->
+      <div style="flex: 1; text-align: center; position: relative; padding: 0 12px;">
+        <div style="width: 32px; height: 32px; border-radius: 50%; background: #6C63FF; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">4</div>
+        <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #1F2937; margin-bottom: 8px;">Build</p>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280; line-height: 1.5;">Oracle designs architecture. Vulcan writes code. Aegis runs security + latency QA.</p>
+      </div>
+      <div class="cf-step-divider" style="width: 1px; background: #E5E7EB; align-self: stretch; margin-top: 16px; margin-bottom: 40px;"></div>
+      <!-- Step 5 -->
+      <div style="flex: 1; text-align: center; position: relative; padding: 0 12px;">
+        <div style="width: 32px; height: 32px; border-radius: 50%; background: #6C63FF; color: #FFFFFF; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">5</div>
+        <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #1F2937; margin-bottom: 8px;">Deliver</p>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280; line-height: 1.5;">Client approves. Final 70% payment collected. App shipped to production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section id="agents" style="background: #FFFFFF; padding: 80px 24px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6C63FF; letter-spacing: 0.15em; margin-bottom: 12px;">THE AGENTS</p>
+    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 40px; color: #1F2937; letter-spacing: -0.02em; margin-bottom: 48px;" class="cf-section-h2">Three specialists. One autonomous team.</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;" class="cf-grid-3">
+      <!-- Oracle -->
+      <div style="border: 1px solid #E5E7EB; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: #8B5CF6; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center;">O</div>
+        <div>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">Oracle</p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #8B5CF6; letter-spacing: 0.08em; margin-top: 4px;">ARCHITECT</p>
+        </div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; line-height: 1.6; flex: 1;">Scores 4 architecture patterns using a decision matrix. Selects the optimal approach for your use case — monolith, microservices, event-driven, or serverless.</p>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; background: #F3F4F6; padding: 4px 10px; border-radius: 4px; align-self: flex-start;">nemotron-3-ultra</span>
+      </div>
+      <!-- Vulcan -->
+      <div style="border: 1px solid #E5E7EB; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: #F59E0B; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center;">V</div>
+        <div>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">Vulcan</p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #F59E0B; letter-spacing: 0.08em; margin-top: 4px;">BUILDER</p>
+        </div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; line-height: 1.6; flex: 1;">Generates production-ready code with full test suite. Auto-retries up to 3× until all tests pass. Outputs CI/CD-ready, staged application.</p>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; background: #F3F4F6; padding: 4px 10px; border-radius: 4px; align-self: flex-start;">nemotron-3-ultra</span>
+      </div>
+      <!-- Aegis -->
+      <div style="border: 1px solid #E5E7EB; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: #EF4444; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center;">A</div>
+        <div>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">Aegis</p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #EF4444; letter-spacing: 0.08em; margin-top: 4px;">QA GATE</p>
+        </div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; line-height: 1.6; flex: 1;">Runs security scans and latency benchmarks. Blocks release if quality gates fail. Enforces p95 latency thresholds and zero critical CVEs.</p>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; background: #F3F4F6; padding: 4px 10px; border-radius: 4px; align-self: flex-start;">nemotron-3-ultra</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT OFFICE VISUAL -->
+<section style="background: #FFFFFF; padding: 0 24px 80px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <!-- Label bar -->
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6C63FF; letter-spacing: 0.15em;">LIVE AGENT OFFICE</span>
+      <span style="width: 4px; height: 4px; border-radius: 50%; background: #E5E7EB; display: inline-block;"></span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.15em;">3D DELEGATION VIEW</span>
+    </div>
+    <!-- Image card -->
+    <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB; box-shadow: 0 8px 40px rgba(0,0,0,0.08);">
+      <img src="./uploads/codeforge-office.gif" alt="CodeForge 3D Agent Office — Oracle, Vulcan and Aegis collaborating in real-time" style="width: 100%; display: block; max-height: 520px; object-fit: cover; object-position: center top;">
+    </div>
+    <!-- Agent legend strip -->
+    <div style="display: flex; gap: 24px; margin-top: 16px; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="width: 12px; height: 12px; border-radius: 50%; background: #8B5CF6; flex-shrink: 0;"></span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280;">Oracle — Architect</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="width: 12px; height: 12px; border-radius: 50%; background: #F59E0B; flex-shrink: 0;"></span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280;">Vulcan — Builder</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="width: 12px; height: 12px; border-radius: 50%; background: #EF4444; flex-shrink: 0;"></span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280;">Aegis — QA Gate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: #F9FAFB; padding: 80px 24px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6C63FF; letter-spacing: 0.15em; margin-bottom: 12px;">PRICING</p>
+    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 40px; color: #1F2937; letter-spacing: -0.02em; margin-bottom: 8px;" class="cf-section-h2">Transparent tiers. 30 / 70 payment splits.</h2>
+    <p style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: #6B7280; margin-bottom: 48px;">30% advance before work starts. 70% on approved delivery.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start;" class="cf-grid-3">
+      <!-- Tier 1 -->
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+        <div>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; margin-bottom: 4px;">Tier 1</p>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">Architecture Only</p>
+        </div>
+        <div>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 32px; color: #1F2937;">$5K – $15K</p>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280; margin-top: 4px;">2–4 hours</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; flex: 1;">
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Decision matrix scoring 4 patterns</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Detailed architecture report</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Technology recommendations</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Risk assessment</span>
+          </div>
+        </div>
+        <a href="mailto:abishek.bm@gmail.com" style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #6C63FF; border: 1.5px solid #6C63FF; background: transparent; padding: 12px 24px; border-radius: 999px; text-decoration: none; text-align: center;" style-hover="background: #EEF2FF;">Get Started →</a>
+      </div>
+
+      <!-- Tier 2 — MVP (highlighted) -->
+      <div style="background: #FFFFFF; border: 2px solid #6C63FF; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: relative;">
+        <span style="position: absolute; top: -12px; right: 20px; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; background: #6C63FF; color: #FFFFFF; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.05em;">MOST POPULAR</span>
+        <div>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; margin-bottom: 4px;">Tier 2</p>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">Architecture + MVP</p>
+        </div>
+        <div>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 32px; color: #1F2937;">$30K – $60K</p>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280; margin-top: 4px;">8–12 weeks</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; flex: 1;">
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Everything in Tier 1</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Full working MVP with test suite</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">CI/CD pipeline setup</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Staging environment deploy</span>
+          </div>
+        </div>
+        <a href="mailto:abishek.bm@gmail.com" style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #FFFFFF; background: #6C63FF; padding: 12px 24px; border-radius: 999px; text-decoration: none; text-align: center; border: none;" style-hover="background: #5B54E0;">Get Started →</a>
+      </div>
+
+      <!-- Tier 3 -->
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+        <div>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; margin-bottom: 4px;">Tier 3</p>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">Full Service + QA</p>
+        </div>
+        <div>
+          <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 32px; color: #1F2937;">$50K – $100K</p>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6B7280; margin-top: 4px;">12–16 weeks</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; flex: 1;">
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Everything in Tier 2</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Security hardening (Aegis gate)</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Performance optimization</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <span style="color: #6C63FF; font-size: 14px; flex-shrink: 0; margin-top: 1px;">✓</span>
+            <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #4B5563;">Production deployment</span>
+          </div>
+        </div>
+        <a href="mailto:abishek.bm@gmail.com" style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #6C63FF; border: 1.5px solid #6C63FF; background: transparent; padding: 12px 24px; border-radius: 999px; text-decoration: none; text-align: center;" style-hover="background: #EEF2FF;">Get Started →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section style="background: #FFFFFF; padding: 80px 24px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6C63FF; letter-spacing: 0.15em; margin-bottom: 12px;">CASE STUDIES</p>
+    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 40px; color: #1F2937; letter-spacing: -0.02em; margin-bottom: 48px;" class="cf-section-h2">Shipped and tested.</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;" class="cf-grid-2">
+      <!-- HealthTrack -->
+      <div style="border: 1px solid #E5E7EB; border-radius: 16px; padding: 32px;">
+        <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #F3F4F6; color: #6B7280; padding: 3px 8px; border-radius: 4px;">HIPAA</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #F3F4F6; color: #6B7280; padding: 3px 8px; border-radius: 4px;">MVP</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #F3F4F6; color: #6B7280; padding: 3px 8px; border-radius: 4px;">$45K</span>
+        </div>
+        <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937; margin-bottom: 8px;">HealthTrack</p>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; line-height: 1.6; margin-bottom: 20px;">Patient monitoring dashboard, 10 weeks. 12 tests passing. p95 latency 38ms.</p>
+        <div style="display: flex; gap: 24px;">
+          <div style="text-align: center;">
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">12</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6B7280;">tests</p>
+          </div>
+          <div style="text-align: center;">
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">38ms</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6B7280;">p95</p>
+          </div>
+          <div style="text-align: center;">
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">10</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6B7280;">wks</p>
+          </div>
+        </div>
+      </div>
+      <!-- FinFlow -->
+      <div style="border: 1px solid #E5E7EB; border-radius: 16px; padding: 32px;">
+        <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #F3F4F6; color: #6B7280; padding: 3px 8px; border-radius: 4px;">PCI</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #F3F4F6; color: #6B7280; padding: 3px 8px; border-radius: 4px;">API</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #F3F4F6; color: #6B7280; padding: 3px 8px; border-radius: 4px;">$35K</span>
+        </div>
+        <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937; margin-bottom: 8px;">FinFlow</p>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; line-height: 1.6; margin-bottom: 20px;">Payment processing API, 8 weeks. Stripe integration, PCI-compliant.</p>
+        <div style="display: flex; gap: 24px;">
+          <div style="text-align: center;">
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; color: #1F2937;">Stripe</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6B7280;">native</p>
+          </div>
+          <div style="text-align: center;">
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; color: #1F2937;">PCI</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6B7280;">compliant</p>
+          </div>
+          <div style="text-align: center;">
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">8</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #6B7280;">wks</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SARC AGENT GOVERNANCE -->
+<section id="governance" style="background: #FFFFFF; padding: 80px 24px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6C63FF; letter-spacing: 0.15em; margin-bottom: 12px;">AGENT GOVERNANCE</p>
+    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 40px; color: #1F2937; letter-spacing: -0.02em; margin-bottom: 12px;" class="cf-section-h2">Built-in safety. Not bolted on.</h2>
+    <p style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: #6B7280; line-height: 1.6; max-width: 680px; margin-bottom: 48px;">Every Oracle → Vulcan → Aegis decision is governed by three SARC layers: adaptive Bayesian constraints, real-time budget enforcement, and a 4-site delegation audit loop based on <a href="https://arxiv.org/abs/2605.07728" target="_blank" style="color: #6C63FF; text-decoration: none;">arXiv:2605.07728</a>.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;" class="cf-grid-3">
+
+      <!-- BayesSARC -->
+      <div style="border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="height: 4px; background: #6C63FF;"></div>
+        <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1;">
+          <div>
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">BayesSARC</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.08em; margin-top: 4px;">ADAPTIVE CONSTRAINT GOVERNANCE</p>
+          </div>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; line-height: 1.6;">Promotes each safety threshold from a static constant to an auditable Bayesian belief. Beta posterior tracks violation rates. Directional gates prevent safe traffic from relaxing the constraint.</p>
+          <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7280;">FPR (Bayes)</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #16A34A;">0.213</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7280;">FPR (static)</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #EF4444;">0.437</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7280;">FNR</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #16A34A;">0.000</span>
+            </div>
+          </div>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9CA3AF; margin-top: auto;">AAAI-27 submission</p>
+        </div>
+      </div>
+
+      <!-- SARC Budget -->
+      <div style="border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="height: 4px; background: #8B5CF6;"></div>
+        <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1;">
+          <div>
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">SARC Budget</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.08em; margin-top: 4px;">RESOURCE CONTRACT ENFORCEMENT</p>
+          </div>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; line-height: 1.6;">Each agent operates under a signed resource contract with token budgets, tool allowlists, and recursion depth limits. A conservation law ensures parent budgets always exceed the sum of delegated child budgets.</p>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: flex-start; gap: 8px;">
+              <span style="color: #8B5CF6; font-size: 14px; flex-shrink: 0;">◉</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #4B5563;">Token budget ceiling + soft limit</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 8px;">
+              <span style="color: #8B5CF6; font-size: 14px; flex-shrink: 0;">◉</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #4B5563;">Per-dimension resource tracking</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 8px;">
+              <span style="color: #8B5CF6; font-size: 14px; flex-shrink: 0;">◉</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #4B5563;">Lifecycle: PENDING → ACTIVE → COMPLETED</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 8px;">
+              <span style="color: #8B5CF6; font-size: 14px; flex-shrink: 0;">◉</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #4B5563;">Hard block on budget exceeded</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROMA-SARC -->
+      <div style="border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="height: 4px; background: #38B2AC;"></div>
+        <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1;">
+          <div>
+            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; color: #1F2937;">ROMA-SARC</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #6B7280; letter-spacing: 0.08em; margin-top: 4px;">DELEGATION AUDIT LOOP</p>
+          </div>
+          <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #6B7280; line-height: 1.6;">Wraps every Oracle → Vulcan → Aegis handoff in a 4-site enforcement loop with full chain-of-custody tracking. Addresses ROMA Issue #92: governance for hierarchical agent delegation.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4B5563; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 4px; padding: 4px 8px;">PreActionGate</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6B7280;">→</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4B5563; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 4px; padding: 4px 8px;">ActionMonitor</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6B7280;">→</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4B5563; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 4px; padding: 4px 8px;">PostActionAuditor</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6B7280;">→</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4B5563; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 4px; padding: 4px 8px;">EscalationRouter</span>
+          </div>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #16A34A; margin-top: auto;">✓ 43/43 tests passing</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section style="background: #F9FAFB; padding: 60px 24px;">
+  <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
+    <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 24px; color: #1F2937; margin-bottom: 32px;">Built on the best.</h3>
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #4B5563; border: 1px solid #E5E7EB; border-radius: 999px; padding: 10px 20px; background: #FFFFFF; white-space: nowrap;">🧠 NVIDIA Nemotron 3 Ultra 550B</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #4B5563; border: 1px solid #E5E7EB; border-radius: 999px; padding: 10px 20px; background: #FFFFFF; white-space: nowrap;">💳 Stripe</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #4B5563; border: 1px solid #E5E7EB; border-radius: 999px; padding: 10px 20px; background: #FFFFFF; white-space: nowrap;">🔍 Firecrawl</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #4B5563; border: 1px solid #E5E7EB; border-radius: 999px; padding: 10px 20px; background: #FFFFFF; white-space: nowrap;">🐍 Python</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #4B5563; border: 1px solid #E5E7EB; border-radius: 999px; padding: 10px 20px; background: #FFFFFF; white-space: nowrap;">⚛️ React</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: #4B5563; border: 1px solid #E5E7EB; border-radius: 999px; padding: 10px 20px; background: #FFFFFF; white-space: nowrap;">📧 Gmail SMTP</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / FOOTER -->
+<section style="background: #FFFFFF; padding: 80px 24px; text-align: center;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <h2 class="cf-cta-h2" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 48px; color: #1F2937; letter-spacing: -0.02em; margin-bottom: 16px;">Ready to ship faster?</h2>
+    <p style="font-family: 'DM Sans', sans-serif; font-size: 18px; color: #6B7280; line-height: 1.6; max-width: 480px; margin: 0 auto 40px;">Tell us what you're building. We'll analyze your stack, propose an architecture, and get Oracle → Vulcan → Aegis moving within hours.</p>
+    <a href="mailto:abishek.bm@gmail.com" style="font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 500; background: #6C63FF; color: #FFFFFF; padding: 18px 48px; border-radius: 999px; text-decoration: none; display: inline-block;" style-hover="background: #5B54E0;">Book a Discovery Call</a>
+    <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9CA3AF; margin-top: 16px;">Or email us directly: abishek.bm@gmail.com</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid #E5E7EB; padding: 24px; text-align: center;">
+  <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9CA3AF;">© 2025 CodeForge Agency · Built for Hermes × NVIDIA × Stripe Hackathon</p>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#6C63FF&quot;, &quot;options&quot;: [&quot;#6C63FF&quot;, &quot;#4F46E5&quot;, &quot;#2563EB&quot;, &quot;#0EA5E9&quot;] },
+  &quot;showHeroDashboard&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;section&quot;: &quot;Hero&quot; },
+  &quot;pricingHighlight&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;tier2&quot;, &quot;options&quot;: [&quot;tier1&quot;, &quot;tier2&quot;, &quot;tier3&quot;], &quot;section&quot;: &quot;Pricing&quot; }
+}">
+
+class Component extends DCLogic {
+  state = { mobileMenuOpen: false };
+
+  componentDidMount() {
+    // Hamburger menu
+    const btn = document.getElementById('hamburger-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('open');
+      });
+      menu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => menu.classList.remove('open'));
+      });
+    }
+
+    // Scroll-reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    // Observe all sections
+    const root = this.rootRef?.current;
+    if (root) {
+      const sections = root.querySelectorAll('section, footer');
+      sections.forEach(s => {
+        s.style.opacity = '0';
+        s.style.transform = 'translateY(24px)';
+        s.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(s);
+      });
+      // Make first section (hero) visible immediately
+      const hero = sections[0];
+      if (hero) {
+        hero.style.opacity = '1';
+        hero.style.transform = 'translateY(0)';
+      }
+    }
+  }
+
+  renderVals() {
+    return {
+      rootRef: this.rootRef = this.rootRef || React.createRef(),
+    };
+  }
+}
+
+</script>
+</body>
+</html>
