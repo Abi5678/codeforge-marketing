@@ -1,0 +1,59 @@
+{
+  "generated_files": {
+    "backend": {
+      "routes": [
+        "src/routes/patients.routes.ts",
+        "src/routes/symptoms.routes.ts",
+        "src/routes/medications.routes.ts",
+        "src/routes/vitals.routes.ts",
+        "src/routes/providers.routes.ts"
+      ],
+      "services": [
+        "src/services/patients.service.ts",
+        "src/services/symptoms.service.ts",
+        "src/services/medications.service.ts",
+        "src/services/vitals.service.ts",
+        "src/services/providers.service.ts"
+      ],
+      "schemas": [
+        "src/schemas/patients.schema.ts",
+        "src/schemas/symptoms.schema.ts",
+        "src/schemas/medications.schema.ts",
+        "src/schemas/vitals.schema.ts",
+        "src/schemas/providers.schema.ts"
+      ],
+      "tests": [
+        "tests/patients.api.test.ts",
+        "tests/symptoms.api.test.ts",
+        "tests/medications.api.test.ts",
+        "tests/vitals.api.test.ts",
+        "tests/providers.api.test.ts"
+      ]
+    },
+    "frontend": [
+      "frontend/src/components/PatientList.tsx",
+      "frontend/src/components/PatientCard.tsx",
+      "frontend/src/components/PatientCreateModal.tsx",
+      "frontend/src/components/SymptomList.tsx",
+      "frontend/src/components/SymptomCard.tsx",
+      "frontend/src/components/SymptomCreateModal.tsx",
+      "frontend/src/components/MedicationList.tsx",
+      "frontend/src/components/MedicationCard.tsx",
+      "frontend/src/components/MedicationCreateModal.tsx",
+      "frontend/src/components/VitalList.tsx",
+      "frontend/src/components/VitalCard.tsx",
+      "frontend/src/components/VitalCreateModal.tsx",
+      "frontend/src/components/ProviderList.tsx",
+      "frontend/src/components/ProviderCard.tsx",
+      "frontend/src/components/ProviderCreateModal.tsx"
+    ]
+  },
+  "totals": {
+    "backend_files": 20,
+    "frontend_files": 15,
+    "total_files": 35
+  },
+  "spec_analyzed": "HealthTrack MVP API",
+  "endpoints_count": 6,
+  "resources_count": 4
+}

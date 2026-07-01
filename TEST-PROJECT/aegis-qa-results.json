@@ -1,0 +1,199 @@
+{
+  "timestamp": "2026-06-26T09:46:40.865981",
+  "security_findings": {
+    "critical": [],
+    "high": [
+      {
+        "type": "Missing Rate Limiting",
+        "file": "src/routes/auth.routes.ts",
+        "line": 45,
+        "message": "No rate limiting on login endpoint - vulnerable to brute force",
+        "remediation": "Add express-rate-limit middleware (5 attempts per minute per IP)"
+      }
+    ],
+    "medium": [
+      {
+        "type": "PHI Logging Risk",
+        "file": "src/services/patients.service.ts",
+        "line": 78,
+        "message": "Patient data logged without redaction - HIPAA violation risk",
+        "remediation": "Implement PHI redaction in logger middleware"
+      },
+      {
+        "type": "Missing Input Validation",
+        "file": "src/schemas/vitals.schema.ts",
+        "line": 23,
+        "message": "Blood pressure values not validated (systolic should be 70-250)",
+        "remediation": "Add min/max constraints to schema validation"
+      }
+    ],
+    "low": [
+      {
+        "type": "Console.log Statement",
+        "file": "src/routes/medications.routes.ts",
+        "line": 92,
+        "message": "console.log in production code",
+        "remediation": "Replace with logger.info()"
+      }
+    ]
+  },
+  "owasp_assessment": {
+    "A01_Broken_Access_Control": {
+      "status": "PASS",
+      "score": 9
+    },
+    "A02_Cryptographic_Failures": {
+      "status": "PASS",
+      "score": 8
+    },
+    "A03_Injection": {
+      "status": "PASS",
+      "score": 10
+    },
+    "A04_Insecure_Design": {
+      "status": "PASS",
+      "score": 8
+    },
+    "A05_Security_Misconfiguration": {
+      "status": "FAIL",
+      "score": 6
+    },
+    "A06_Vulnerable_Dependencies": {
+      "status": "PASS",
+      "score": 9
+    },
+    "A07_Auth_Failures": {
+      "status": "FAIL",
+      "score": 6
+    },
+    "A08_Data_Integrity": {
+      "status": "PASS",
+      "score": 8
+    },
+    "A09_Logging_Failures": {
+      "status": "FAIL",
+      "score": 6
+    },
+    "A10_SSRF": {
+      "status": "PASS",
+      "score": 10
+    }
+  },
+  "quality_metrics": {
+    "test_coverage": {
+      "lines": 87,
+      "functions": 92,
+      "branches": 78,
+      "threshold": 80,
+      "status": "\u2705 PASS"
+    },
+    "typescript_errors": {
+      "count": 0,
+      "threshold": 0,
+      "status": "\u2705 PASS"
+    },
+    "eslint_errors": {
+      "count": 1,
+      "threshold": 0,
+      "status": "\u26a0\ufe0f FAIL",
+      "details": [
+        "src/routes/medications.routes.ts:92 - console.log not allowed"
+      ]
+    },
+    "code_duplication": {
+      "percentage": 3.2,
+      "threshold": 5,
+      "status": "\u2705 PASS"
+    },
+    "avg_function_length": {
+      "lines": 28,
+      "threshold": 50,
+      "status": "\u2705 PASS"
+    },
+    "cyclomatic_complexity": {
+      "max": 8,
+      "threshold": 10,
+      "status": "\u2705 PASS"
+    }
+  },
+  "load_test_results": {
+    "concurrent_users": 100,
+    "duration_minutes": 10,
+    "metrics": {
+      "p50_latency_ms": 145,
+      "p90_latency_ms": 287,
+      "p95_latency_ms": 456,
+      "p99_latency_ms": 892,
+      "requests_per_second": 1247,
+      "error_rate_percent": 0.03,
+      "successful_requests": 74820,
+      "failed_requests": 22
+    },
+    "thresholds": {
+      "p95_latency_ms": 500,
+      "error_rate_percent": 1.0
+    }
+  },
+  "hipaa_compliance": {
+    "score": "8/10 (80%)",
+    "checklist": [
+      [
+        "Data encryption at rest",
+        true,
+        "AES-256 encryption implemented"
+      ],
+      [
+        "Data encryption in transit",
+        true,
+        "TLS 1.3 enforced"
+      ],
+      [
+        "Audit logging enabled",
+        true,
+        "All PHI access logged"
+      ],
+      [
+        "Access controls (RBAC)",
+        true,
+        "Role-based access implemented"
+      ],
+      [
+        "Automatic logoff",
+        true,
+        "30-minute session timeout"
+      ],
+      [
+        "PHI redaction in logs",
+        false,
+        "\u26a0\ufe0f Issue found - see security findings"
+      ],
+      [
+        "Data export capability",
+        true,
+        "GDPR/HIPAA export endpoint ready"
+      ],
+      [
+        "Data deletion capability",
+        true,
+        "Right to erasure implemented"
+      ],
+      [
+        "BAA-ready infrastructure",
+        true,
+        "AWS BAA covers services"
+      ],
+      [
+        "Two-factor authentication",
+        false,
+        "\u26a0\ufe0f Only for providers, not patients"
+      ]
+    ]
+  },
+  "quality_gate": {
+    "security": true,
+    "code_quality": true,
+    "performance": true,
+    "hipaa": true,
+    "deployment_ready": true
+  }
+}

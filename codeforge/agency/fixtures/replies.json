@@ -1,0 +1,29 @@
+{
+  "replies": [
+    {
+      "lead_id": "healthtrack.io",
+      "message": "Interesting! What's the typical timeline and pricing for a HIPAA-compliant MVP?",
+      "expected_intent": "interested"
+    },
+    {
+      "lead_id": "finflow.app",
+      "message": "We're too early stage for this. Maybe next quarter when we raise our seed.",
+      "expected_intent": "not_now"
+    },
+    {
+      "lead_id": "devdeck.io",
+      "message": "Your case study looks good but $150K is above our budget. Can you do $80K?",
+      "expected_intent": "objection"
+    },
+    {
+      "lead_id": "marketmate.ai",
+      "message": "Please remove me from your list. Not interested.",
+      "expected_intent": "unsubscribe"
+    },
+    {
+      "lead_id": "securestack.dev",
+      "message": "Love the autonomous agent approach. Can we schedule a call Thursday 2pm ET to discuss our SOC2 automation needs?",
+      "expected_intent": "interested"
+    }
+  ]
+}

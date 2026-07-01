@@ -1,0 +1,19 @@
+{
+  "leads": [
+    {
+      "company": "AbishekTech",
+      "domain": "gmail.com",
+      "email": "abishekmuralikrishna@gmail.com",
+      "contact_name": "Abishek",
+      "contact_title": "Founder",
+      "description": "Pre-seed startup building an AI-powered productivity platform for remote teams",
+      "industry": "SaaS / Productivity",
+      "stage": "pre-seed",
+      "team_size": "2",
+      "tech_stack": "Python, React",
+      "pain_points": "Need to ship MVP fast, no dedicated dev team, limited budget",
+      "source": "fixture",
+      "source_url": ""
+    }
+  ]
+}

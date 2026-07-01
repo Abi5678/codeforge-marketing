@@ -1,0 +1,11 @@
+{"ts":"2026-06-30T08:01:00Z","kind":"earn","amount_usd":12600,"counterparty":"sarah@techflow.io","purpose":"TechFlow 30% advance on $42K Architecture+MVP deal","ref":"in_1234tech","status":"paid","mode":"test"}
+{"ts":"2026-06-30T08:02:00Z","kind":"spend","amount_usd":45.50,"counterparty":"openai","purpose":"Nemotron API calls for lead analysis","ref":"nm_2026_06_28","status":"succeeded","mode":"test"}
+{"ts":"2026-06-30T08:03:00Z","kind":"spend","amount_usd":12.25,"counterparty":"firecrawl","purpose":"Lead discovery API calls (before credit limit)","ref":"fc_2026_06_28","status":"succeeded","mode":"test"}
+{"ts":"2026-06-30T08:04:00Z","kind":"spend","amount_usd":8.75,"counterparty":"gmail","purpose":"SMTP outreach emails (4 campaigns)","ref":"smtp_2026_06_28","status":"succeeded","mode":"test"}
+{"ts":"2026-06-21T14:01:00Z","kind":"earn","amount_usd":36000,"counterparty":"lisa@fintech-rapid.com","purpose":"FinTech Rapid 30% advance on $120K Full Service+QA deal","ref":"in_5678finance","status":"paid","mode":"test"}
+{"ts":"2026-06-21T14:02:00Z","kind":"spend","amount_usd":67.33,"counterparty":"openai","purpose":"Nemotron API calls for architecture scoring","ref":"nm_2026_06_20","status":"succeeded","mode":"test"}
+{"ts":"2026-06-21T14:03:00Z","kind":"spend","amount_usd":15.50,"counterparty":"firecrawl","purpose":"Lead discovery API calls","ref":"fc_2026_06_20","status":"succeeded","mode":"test"}
+{"ts":"2026-06-30T16:01:00Z","kind":"earn","amount_usd":29400,"counterparty":"sarah@techflow.io","purpose":"TechFlow final payment (70%) - build delivered","ref":"in_1234tech_final","status":"paid","mode":"test"}
+{"ts":"2026-06-23T11:01:00Z","kind":"earn","amount_usd":84000,"counterparty":"lisa@fintech-rapid.com","purpose":"FinTech Rapid final payment (70%) - build delivered","ref":"in_5678finance_final","status":"paid","mode":"test"}
+{"ts":"2026-06-30T09:15:00Z","kind":"spend","amount_usd":125.75,"counterparty":"stripe","purpose":"Stripe invoice processing fees (2 deals)","ref":"fee_2026_06_30","status":"succeeded","mode":"test"}
+{"ts":"2026-06-30T10:00:00Z","kind":"spend","amount_usd":8.50,"counterparty":"gmail","purpose":"SMTP outreach emails (DataVault + HealthTech campaigns)","ref":"smtp_2026_06_25","status":"succeeded","mode":"test"}
