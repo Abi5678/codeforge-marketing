@@ -1,0 +1,25 @@
+preset:
+  name: codeforge-stripe
+  description: >
+    Confine CodeForge's earn/spend agent to the Stripe API only. With this preset as the
+    sole network policy, the sandbox can move money through Stripe but cannot exfiltrate to
+    any other host. Layer npm/pypi/github presets on top only when a build actually needs them.
+network_policies:
+  stripe_api:
+    name: stripe-api
+    endpoints:
+      - host: api.stripe.com
+        port: 443
+        protocol: https
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /v1/**
+          - allow:
+              method: POST
+              path: /v1/**
+    binaries:
+      - { path: /usr/local/bin/python3 }
+      - { path: /usr/bin/python3 }
+      - { path: /usr/local/bin/python3.12 }

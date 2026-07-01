@@ -1,0 +1,62 @@
+preset:
+  name: codeforge-agency
+  description: >
+    Egress allowlist for the full CodeForge agency loop running inside NemoClaw: Stripe
+    (earn/spend), Firecrawl (lead-gen + business analysis), Google/Gmail (email outreach +
+    replies), and Discord (outreach + replies). The sandbox can run the whole business but
+    can only talk to these vetted hosts. LinkedIn is deliberately absent (ToS-fragile).
+network_policies:
+  stripe_api:
+    name: stripe-api
+    endpoints:
+      - host: api.stripe.com
+        port: 443
+        protocol: https
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: /v1/** }
+          - allow: { method: POST, path: /v1/** }
+  firecrawl_api:
+    name: firecrawl-api
+    endpoints:
+      - host: api.firecrawl.dev
+        port: 443
+        protocol: https
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: /** }
+          - allow: { method: POST, path: /** }
+  google_gmail:
+    name: google-gmail
+    endpoints:
+      - host: gmail.googleapis.com
+        port: 443
+        protocol: https
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: /** }
+          - allow: { method: POST, path: /** }
+      - host: oauth2.googleapis.com
+        port: 443
+        protocol: https
+        enforcement: enforce
+        rules:
+          - allow: { method: POST, path: /** }
+  discord_api:
+    name: discord-api
+    endpoints:
+      - host: discord.com
+        port: 443
+        protocol: https
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: /api/** }
+          - allow: { method: POST, path: /api/** }
+      - host: gateway.discord.gg
+        port: 443
+        protocol: websocket
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: /** }
+          - allow: { method: WEBSOCKET_TEXT, path: /** }
+          - allow: { method: WEBSOCKET_BINARY, path: /** }

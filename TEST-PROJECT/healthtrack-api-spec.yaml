@@ -1,0 +1,428 @@
+openapi: 3.0.3
+info:
+  title: HealthTrack MVP API
+  description: Personal health monitoring platform for patients with chronic conditions
+  version: 1.0.0
+  contact:
+    name: HealthTrack Inc.
+    email: api@healthtrack.example.com
+
+servers:
+  - url: https://api.healthtrack.example.com/v1
+    description: Production
+  - url: https://staging-api.healthtrack.example.com/v1
+    description: Staging
+  - url: http://localhost:3000/v1
+    description: Local Development
+
+tags:
+  - name: Authentication
+    description: User authentication and token management
+  - name: Patients
+    description: Patient profiles and management
+  - name: Symptoms
+    description: Daily symptom tracking
+  - name: Medications
+    description: Medication logging and adherence
+  - name: Vitals
+    description: Vital signs recording
+  - name: Providers
+    description: Healthcare provider access
+
+paths:
+  # Authentication
+  /auth/register:
+    post:
+      tags: [Authentication]
+      summary: Register new patient
+      operationId: registerPatient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientRegistration'
+      responses:
+        '201':
+          description: Patient registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Validation error
+        '409':
+          description: Email already exists
+
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: User login
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid credentials
+
+  # Patients
+  /patients/me:
+    get:
+      tags: [Patients]
+      summary: Get current patient profile
+      operationId: getCurrentPatient
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Patient profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        '401':
+          description: Unauthorized
+
+    put:
+      tags: [Patients]
+      summary: Update patient profile
+      operationId: updateCurrentPatient
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePatientRequest'
+      responses:
+        '200':
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+
+  # Symptoms
+  /symptoms:
+    get:
+      tags: [Symptoms]
+      summary: List patient's symptoms
+      operationId: listSymptoms
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: start_date
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: List of symptoms
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Symptom'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+    post:
+      tags: [Symptoms]
+      summary: Log new symptom
+      operationId: createSymptom
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSymptomRequest'
+      responses:
+        '201':
+          description: Symptom logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Symptom'
+
+  # Medications
+  /medications:
+    get:
+      tags: [Medications]
+      summary: List patient's medications
+      operationId: listMedications
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of medications
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Medication'
+
+    post:
+      tags: [Medications]
+      summary: Add new medication
+      operationId: createMedication
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMedicationRequest'
+      responses:
+        '201':
+          description: Medication added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Medication'
+
+  # Vitals
+  /vitals:
+    get:
+      tags: [Vitals]
+      summary: List patient's vital signs
+      operationId: listVitals
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [blood_pressure, heart_rate, temperature, weight]
+      responses:
+        '200':
+          description: List of vitals
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VitalSign'
+
+    post:
+      tags: [Vitals]
+      summary: Record vital sign
+      operationId: createVital
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVitalRequest'
+      responses:
+        '201':
+          description: Vital recorded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VitalSign'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    # Authentication
+    PatientRegistration:
+      type: object
+      required: [email, password, firstName, lastName, dateOfBirth]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 100
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        dateOfBirth:
+          type: string
+          format: date
+        emergencyContact:
+          type: object
+          properties:
+            name: { type: string }
+            phone: { type: string }
+            relationship: { type: string }
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+
+    AuthResponse:
+      type: object
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        expires_in: { type: integer }
+        token_type: { type: string, enum: [Bearer] }
+        user:
+          $ref: '#/components/schemas/Patient'
+
+    # Patient
+    Patient:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        firstName: { type: string }
+        lastName: { type: string }
+        dateOfBirth: { type: string, format: date }
+        medicalConditions:
+          type: array
+          items: { type: string }
+        emergencyContact:
+          type: object
+          properties:
+            name: { type: string }
+            phone: { type: string }
+            relationship: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    UpdatePatientRequest:
+      type: object
+      properties:
+        firstName: { type: string }
+        lastName: { type: string }
+        medicalConditions:
+          type: array
+          items: { type: string }
+        emergencyContact:
+          type: object
+          properties:
+            name: { type: string }
+            phone: { type: string }
+            relationship: { type: string }
+
+    # Symptom
+    Symptom:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        patientId: { type: string, format: uuid }
+        name: { type: string }
+        severity: { type: integer, minimum: 1, maximum: 10 }
+        notes: { type: string }
+        recordedAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+
+    CreateSymptomRequest:
+      type: object
+      required: [name, severity, recordedAt]
+      properties:
+        name: { type: string }
+        severity: { type: integer, minimum: 1, maximum: 10 }
+        notes: { type: string }
+        recordedAt: { type: string, format: date-time }
+
+    # Medication
+    Medication:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        patientId: { type: string, format: uuid }
+        name: { type: string }
+        dosage: { type: string }
+        frequency: { type: string }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date, nullable: true }
+        adherenceRate: { type: number, format: float }
+        createdAt: { type: string, format: date-time }
+
+    CreateMedicationRequest:
+      type: object
+      required: [name, dosage, frequency, startDate]
+      properties:
+        name: { type: string }
+        dosage: { type: string }
+        frequency: { type: string }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+
+    # Vital Signs
+    VitalSign:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        patientId: { type: string, format: uuid }
+        type: { type: string, enum: [blood_pressure, heart_rate, temperature, weight] }
+        value: { type: object }  # Varies by type
+        unit: { type: string }
+        recordedAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+
+    CreateVitalRequest:
+      type: object
+      required: [type, value, recordedAt]
+      properties:
+        type: { type: string, enum: [blood_pressure, heart_rate, temperature, weight] }
+        value: { type: object }  # { systolic: 120, diastolic: 80 } for BP
+        unit: { type: string }
+        recordedAt: { type: string, format: date-time }
+
+    # Common
+    Pagination:
+      type: object
+      properties:
+        limit: { type: integer }
+        offset: { type: integer }
+        total: { type: integer }
+        hasMore: { type: boolean }
